@@ -24,7 +24,7 @@ export function MotoCard({ moto, priority = false }: { moto: Motorcycle; priorit
         <BikeArt
           category={moto.category}
           color={color}
-          className="relative h-full w-full p-3 transition duration-500 group-hover:scale-[1.04]"
+          className="relative h-full w-full px-2 pt-6 transition duration-500 group-hover:scale-[1.04]"
         />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {moto.brRank && (

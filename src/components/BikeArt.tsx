@@ -154,7 +154,7 @@ export function BikeArt({
   const pivot = { x: (s.rearX + s.frontX) / 2 - 40, y: rearY - 22 };
   return (
     <svg
-      viewBox="0 0 400 240"
+      viewBox="36 24 336 204"
       className={className}
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
@@ -168,6 +168,27 @@ export function BikeArt({
       <path d={`M${s.frontX} ${frontY} L${s.fork[0]} ${s.fork[1]}`} stroke="var(--art-metal)" strokeWidth={8} strokeLinecap="round" />
       <Wheel cx={s.rearX} r={s.r} knobby={s.knobby} />
       <Wheel cx={s.frontX} r={s.r} knobby={s.knobby} />
+      {/* quadro */}
+      {category !== "scooter" && category !== "cub" && (
+        <path
+          d={`M${s.fork[0] - 4} ${s.fork[1] + 10} L${pivot.x + 40} ${pivot.y - 34} L${pivot.x} ${pivot.y}`}
+          fill="none"
+          stroke="#2b2f37"
+          strokeWidth={8}
+          strokeLinejoin="round"
+        />
+      )}
+      {/* para-lama dianteiro */}
+      {category !== "scooter" && (
+        <path
+          d={`M${s.frontX - s.r * 0.75} ${frontY - s.r * 0.55} A${s.r + 6} ${s.r + 6} 0 0 1 ${s.frontX + s.r * 0.8} ${frontY - s.r * 0.45}`}
+          fill="none"
+          stroke={color}
+          strokeWidth={6}
+          strokeLinecap="round"
+          opacity={0.9}
+        />
+      )}
       {s.engine && <path d={s.engine} fill="#2a2e36" stroke="#3b414c" strokeWidth={2} />}
       <path d={s.exhaust} fill="none" stroke="var(--art-exhaust)" strokeWidth={9} strokeLinecap="round" />
       {s.body.map((d, i) => (

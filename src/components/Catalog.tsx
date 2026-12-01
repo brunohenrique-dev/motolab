@@ -115,7 +115,7 @@ export function Catalog() {
 
       <fieldset>
         <legend className="mb-3 text-sm font-bold">Marca</legend>
-        <div className="grid grid-cols-2 gap-1.5">
+        <div className="grid grid-cols-2 gap-1 lg:grid-cols-1">
           {BRANDS.map((b) => (
             <label key={b} className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-bg-soft">
               <input

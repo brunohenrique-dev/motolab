@@ -16,7 +16,7 @@ export function RadarChart({ series, size = 320 }: { series: RadarSeries[]; size
   const point = (i: number, v: number) => [c + Math.cos(angle(i)) * R * (v / 100), c + Math.sin(angle(i)) * R * (v / 100)];
   return (
     <figure className="w-full">
-      <svg viewBox={`0 0 ${size} ${size}`} className="mx-auto w-full max-w-[360px]" role="img" aria-label={`Gráfico radar: ${series.map((s) => s.label).join(", ")}`}>
+      <svg viewBox={`-50 0 ${size + 100} ${size}`} className="mx-auto w-full max-w-[420px]" role="img" aria-label={`Gráfico radar: ${series.map((s) => s.label).join(", ")}`}>
         {[20, 40, 60, 80, 100].map((lvl) => (
           <polygon
             key={lvl}
