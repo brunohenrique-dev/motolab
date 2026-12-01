@@ -8,7 +8,7 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   bigtrail: "Big Trail",
   custom: "Custom",
   scooter: "Scooter",
-  cub: "Cub / Motoneta",
+  cub: "Motoneta",
 };
 
 export const CATEGORY_DESCRIPTION: Record<Category, string> = {

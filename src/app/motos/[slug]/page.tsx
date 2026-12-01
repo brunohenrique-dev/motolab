@@ -45,6 +45,9 @@ export default async function MotoPage({ params }: { params: Promise<{ slug: str
   const color = BRAND_COLOR[m.brand];
   const name = fullName(m);
   const similar = similarMotorcycles(m, 4);
+  // apelido de destaque: o primeiro que não seja só um pedaço do nome do modelo
+  const headlineNick =
+    m.nicknames.find((n) => !m.model.toLowerCase().includes(n.toLowerCase())) ?? null;
 
   const specs: [string, string, boolean?][] = [
     ["Motor", `${m.cylinders} cilindro${m.cylinders > 1 ? "s" : ""}, refrigeração a ${m.cooling}`],
@@ -115,6 +118,12 @@ export default async function MotoPage({ params }: { params: Promise<{ slug: str
               <span className="size-2.5 rounded-full" style={{ background: color }} /> {m.brand}
             </p>
             <h1 className="font-display text-4xl font-bold tracking-tight sm:text-6xl">{m.model}</h1>
+            {headlineNick && (
+              <p className="mt-1 font-display text-2xl font-bold sm:text-3xl">
+                <span className="text-muted">a famosa </span>
+                <span className="text-gradient">“{headlineNick}”</span>
+              </p>
+            )}
             <div className="mt-4">
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">Conhecida como</p>
               <Nicknames names={m.nicknames} size="lg" />

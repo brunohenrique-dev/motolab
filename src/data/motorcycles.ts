@@ -14,7 +14,7 @@ export const motorcycles: Motorcycle[] = [
     slug: "honda-cg-160",
     brand: "Honda",
     model: "CG 160",
-    nicknames: ["CG", "Titan", "Titanzinha", "Fan", "Start"],
+    nicknames: ["CG", "Titanzinha", "Titan", "Fan", "Start"],
     category: "street",
     displacementCc: 162.7,
     cylinders: 1,
