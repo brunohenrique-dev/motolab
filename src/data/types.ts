@@ -65,3 +65,27 @@ export interface Motorcycle {
   facts: string[];
   brRank?: BrazilRank;
 }
+
+/** Foto real de um modelo (arquivos em public/fotos/<slug>/<n>.webp e <n>-sm.webp). */
+export interface Photo {
+  /** índice do arquivo (1, 2, 3…) */
+  n: number;
+  /** dimensões da versão grande (máx. 1600 px) */
+  w: number;
+  h: number;
+  /** dimensões da versão pequena (máx. 640 px), usada nos cards */
+  sw: number;
+  sh: number;
+  /** recorte com fundo transparente (foto de estúdio) */
+  cutout: boolean;
+  /** autor ou dono da imagem */
+  credit: string;
+  /** licença ou tipo de uso */
+  license: string;
+  /** página onde a imagem foi encontrada */
+  source: string;
+  /** endereço do arquivo original */
+  file: string;
+  /** quando a foto mostra uma versão específica do modelo */
+  variant?: string;
+}
