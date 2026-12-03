@@ -5,6 +5,8 @@ import { fullName, getMotorcycle, motorcycles, similarMotorcycles } from "@/data
 import { BRAND_COLOR, CATEGORY_DESCRIPTION, CATEGORY_LABEL, RANKING_SOURCE } from "@/data/meta";
 import { BikeArt } from "@/components/BikeArt";
 import { MotoCard } from "@/components/MotoCard";
+import { PhotoCarousel } from "@/components/PhotoCarousel";
+import { photosFor } from "@/lib/photos";
 import { Nicknames } from "@/components/Nicknames";
 import { RadarChart } from "@/components/RadarChart";
 import { CompareButton, FavoriteButton, TrackRecent } from "@/components/MotoActions";
@@ -45,6 +47,7 @@ export default async function MotoPage({ params }: { params: Promise<{ slug: str
   const color = BRAND_COLOR[m.brand];
   const name = fullName(m);
   const similar = similarMotorcycles(m, 4);
+  const photos = photosFor(m);
   // apelido de destaque: o primeiro que não seja só um pedaço do nome do modelo
   const headlineNick =
     m.nicknames.find((n) => !m.model.toLowerCase().includes(n.toLowerCase())) ?? null;
@@ -134,9 +137,13 @@ export default async function MotoPage({ params }: { params: Promise<{ slug: str
               <CompareButton slug={m.slug} name={name} variant="full" />
             </div>
           </div>
-          <div className="relative">
-            <BikeArt category={m.category} color={color} className="relative mx-auto w-full max-w-xl drop-shadow-2xl" title={`Ilustração genérica de uma moto ${CATEGORY_LABEL[m.category]}`} />
-            <dl className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="relative order-first lg:order-none">
+            {photos.length > 0 ? (
+              <PhotoCarousel photos={photos} label={`Fotos da ${name}`} />
+            ) : (
+              <BikeArt category={m.category} color={color} className="relative mx-auto w-full max-w-xl drop-shadow-2xl" title={`Ilustração genérica de uma moto ${CATEGORY_LABEL[m.category]}`} />
+            )}
+            <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
                 ["Potência", `${formatNumber(m.powerCv, 1)} cv`],
                 ["Torque", `${formatNumber(m.torqueKgfm, 2)} kgf·m`],

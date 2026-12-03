@@ -3,7 +3,7 @@ import type { Motorcycle } from "@/data/types";
 import { BRAND_COLOR, CATEGORY_LABEL } from "@/data/meta";
 import { computeMetrics } from "@/lib/metrics";
 import { formatBRL, formatNumber } from "@/lib/format";
-import { BikeArt } from "./BikeArt";
+import { MotoPhoto } from "./MotoPhoto";
 import { Nicknames } from "./Nicknames";
 import { CompareButton, FavoriteButton } from "./MotoActions";
 
@@ -21,11 +21,10 @@ export function MotoCard({ moto, priority = false }: { moto: Motorcycle; priorit
         style={{ background: `radial-gradient(120% 90% at 70% 10%, ${color}33, transparent 60%)` }}
       >
         <div className="absolute inset-0 bg-grid opacity-70" />
-        <BikeArt
-          category={moto.category}
-          color={color}
-          className="relative h-full w-full px-2 pt-6 transition duration-500 group-hover:scale-[1.04]"
-        />
+        <div className="absolute inset-0 transition duration-500 group-hover:scale-[1.04]">
+          <MotoPhoto moto={moto} priority={priority} fallbackClassName="relative h-full w-full px-2 pt-6" />
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/45 to-transparent" />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {moto.brRank && (
             <span className="rounded-full bg-accent px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-accent-fg shadow">

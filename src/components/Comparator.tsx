@@ -4,11 +4,11 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { BRANDS, fullName, getMotorcycle, motorcycles, type Motorcycle } from "@/data";
-import { BRAND_COLOR, CATEGORY_LABEL } from "@/data/meta";
+import { CATEGORY_LABEL } from "@/data/meta";
 import { useCompare } from "@/hooks/useStoredList";
 import { COMPARE_ROWS, MAX_COMPARE, parseCompareParam, scoreboard, winners } from "@/lib/compare";
 import { computeStats } from "@/lib/metrics";
-import { BikeArt } from "./BikeArt";
+import { MotoPhoto } from "./MotoPhoto";
 import { Nicknames } from "./Nicknames";
 import { RadarChart } from "./RadarChart";
 import { CloseIcon, TrophyIcon } from "./icons";
@@ -65,8 +65,8 @@ export function Comparator() {
                   >
                     <CloseIcon width={16} height={16} />
                   </button>
-                  <div className="rounded-2xl bg-grid bg-bg-soft">
-                    <BikeArt category={m.category} color={BRAND_COLOR[m.brand]} className="mx-auto h-32 w-full p-2" />
+                  <div className="h-36 overflow-hidden rounded-2xl bg-grid bg-bg-soft">
+                    <MotoPhoto moto={m} sizes="(min-width: 1024px) 30vw, 90vw" fallbackClassName="mx-auto h-32 w-full p-2" />
                   </div>
                   <p className="mt-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted">
                     <span className="size-2.5 rounded-full" style={{ background: SERIES_COLORS[i] }} /> {m.brand} · {CATEGORY_LABEL[m.category]}

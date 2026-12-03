@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { motorcycles, topBrazil, BRANDS, CATEGORIES } from "@/data";
+import { fullName, getMotorcycle, motorcycles, topBrazil, BRANDS, CATEGORIES } from "@/data";
 import { BRAND_COLOR, CATEGORY_DESCRIPTION, CATEGORY_LABEL, RANKING_SOURCE } from "@/data/meta";
 import { generalFacts } from "@/data/facts";
 import { BikeArt } from "@/components/BikeArt";
@@ -10,6 +11,11 @@ import { RecentlyViewed } from "@/components/RecentlyViewed";
 import { ButtonLink, Container, Eyebrow, SectionHeading } from "@/components/ui";
 import { ArrowRightIcon, CompareIcon, SparkIcon, TrophyIcon } from "@/components/icons";
 import { formatNumber } from "@/lib/format";
+import { coverPhoto } from "@/lib/photos";
+
+const heroMoto = getMotorcycle("yamaha-fazer-fz25")!;
+const hero = coverPhoto(heroMoto);
+const heroName = fullName(heroMoto);
 
 export default function Home() {
   const top = topBrazil();
@@ -44,7 +50,23 @@ export default function Home() {
           </div>
           <div className="relative">
             <div className="absolute inset-x-6 bottom-6 top-10 rounded-[2rem] border border-line bg-card/60 backdrop-blur" />
-            <BikeArt category="naked" color="#ff5a1f" className="animate-ride relative mx-auto w-full max-w-xl drop-shadow-2xl" title="Ilustração de uma moto naked" />
+            {hero ? (
+              <Link href="/motos/yamaha-fazer-fz25" className="relative block" aria-label={`Ver a ficha da ${heroName}`}>
+                <Image
+                  unoptimized
+                  src={hero.src}
+                  width={hero.w}
+                  height={hero.h}
+                  alt={heroName}
+                  priority
+                  sizes="(min-width: 1024px) 40vw, 90vw"
+                  className="animate-ride relative mx-auto w-full max-w-xl px-6 pt-6 drop-shadow-2xl"
+                />
+                <span className="absolute left-10 top-12 text-[10px] text-muted">Foto: {hero.credit}</span>
+              </Link>
+            ) : (
+              <BikeArt category="naked" color="#ff5a1f" className="animate-ride relative mx-auto w-full max-w-xl drop-shadow-2xl" title="Ilustração de uma moto naked" />
+            )}
             <dl className="relative -mt-4 grid grid-cols-3 gap-3 px-6">
               {[
                 { k: "Motos na base", v: motorcycles.length },

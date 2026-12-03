@@ -8,7 +8,7 @@ import { BRAND_COLOR, CATEGORY_LABEL } from "@/data/meta";
 import { QUESTIONS, recommend, type QuizAnswers } from "@/lib/quiz";
 import { decodeAnswers, encodeAnswers } from "@/lib/quiz-url";
 import { formatBRL, formatNumber } from "@/lib/format";
-import { BikeArt } from "./BikeArt";
+import { MotoPhoto } from "./MotoPhoto";
 import { Nicknames } from "./Nicknames";
 import { FavoriteButton } from "./MotoActions";
 
@@ -143,7 +143,9 @@ function Results({ answers, onRestart }: { answers: QuizAnswers; onRestart: () =
               <div className="absolute right-4 top-4">
                 <FavoriteButton slug={r.moto.slug} name={fullName(r.moto)} />
               </div>
-              <BikeArt category={r.moto.category} color={BRAND_COLOR[r.moto.brand]} className="mx-auto h-44 w-full p-3" />
+              <div className="h-52 overflow-hidden">
+                <MotoPhoto moto={r.moto} sizes="(min-width: 1024px) 30vw, 90vw" fallbackClassName="mx-auto h-44 w-full p-3" />
+              </div>
             </div>
             <div className="flex flex-1 flex-col p-5">
               <div className="flex items-start justify-between gap-3">

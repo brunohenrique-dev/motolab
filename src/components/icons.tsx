@@ -79,3 +79,8 @@ export const LogoMark = (p: P) => (
     <path d="M9.5 20 14 12h6l2.5 8M14 12l-2-3h-2.5M20 12l1.5-3H24" fill="none" stroke="var(--accent-fg)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
+export const ChevronIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="m9 18 6-6-6-6" />
+  </svg>
+);

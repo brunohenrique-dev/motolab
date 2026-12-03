@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { topBrazil, fullName } from "@/data";
-import { BRAND_COLOR, CATEGORY_LABEL, RANKING_SOURCE } from "@/data/meta";
+import { CATEGORY_LABEL, RANKING_SOURCE } from "@/data/meta";
 import { TopTenChart } from "@/components/TopTenChart";
-import { BikeArt } from "@/components/BikeArt";
+import { MotoPhoto } from "@/components/MotoPhoto";
 import { Nicknames } from "@/components/Nicknames";
 import { Container, PageHeader } from "@/components/ui";
 import { formatBRL, formatNumber } from "@/lib/format";
@@ -47,8 +47,8 @@ export default function RankingPage() {
           {top.map((m) => (
             <li key={m.slug} className="grid items-center gap-4 rounded-3xl border border-line bg-card p-4 sm:grid-cols-[4rem_12rem_1fr_auto] sm:p-5">
               <span className="font-display text-5xl font-bold text-accent/80">{m.brRank!.position}º</span>
-              <div className="rounded-2xl bg-grid bg-bg-soft">
-                <BikeArt category={m.category} color={BRAND_COLOR[m.brand]} className="h-24 w-full p-1" />
+              <div className="h-28 overflow-hidden rounded-2xl bg-grid bg-bg-soft">
+                <MotoPhoto moto={m} sizes="12rem" fallbackClassName="h-24 w-full p-1" />
               </div>
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-muted">{m.brand} · {CATEGORY_LABEL[m.category]}</p>
