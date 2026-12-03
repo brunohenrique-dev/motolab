@@ -23,6 +23,8 @@ Ficha técnica completa, comparador lado a lado, o **Top 10 das motos mais vendi
 | 🔎 **Catálogo com filtros avançados** | 58 motos de 11 marcas. Filtra por marca, categoria, cilindrada, potência, peso, preço, ABS, “boa para iniciantes”, compatível com A2 e Top 10. Ordena de 9 jeitos. |
 | 🏷️ **Busca por apelido** | Digite *Titanzinha*, *Bros*, *Bizinha*, *Fazer* ou *Busa* — a busca ignora acentos e maiúsculas. |
 | 🔗 **Filtros na URL** | Todo filtro vira parte do link (`/motos?cat=naked&ordem=potencia-desc`), então dá para compartilhar a busca. |
+| 📸 **Fotos reais + carrossel** | 150 fotos reais do modelo certo (58/58 motos), de preferência imagens oficiais dos fabricantes. Carrossel acessível com setas, bolinhas, teclado (← → Home End) e swipe no celular; o Top 10 tem de 3 a 4 fotos cada. |
+| 🧾 **Créditos das fotos** | Autor, licença e link da fonte de cada imagem na legenda e na página `/creditos`. |
 | 📋 **Ficha técnica** | Especificações completas, gráfico radar, números calculados (peso/potência, autonomia, custo por 100 km, preço por cv), curiosidades e motos parecidas. |
 | ⚖️ **Comparador** | Até 3 motos lado a lado, vencedor destacado em cada item, placar geral e radar sobreposto. |
 | 🧠 **Quiz “Qual moto combina com você?”** | 6 perguntas e um algoritmo de pontuação ponderada que explica o porquê de cada indicação. O resultado gera um link compartilhável. |
@@ -69,7 +71,8 @@ Fonte: Fenabrave — emplacamentos de motocicletas, acumulado de janeiro a dezem
 - **React 19** para os componentes e a interatividade.
 - **TypeScript** com tipos para todo o dataset (`Motorcycle`, `Category`, `Brand`…).
 - **Tailwind CSS 4** com tokens de tema (variáveis CSS) para claro/escuro.
-- **SVG puro** para as ilustrações, o gráfico radar e o anel de compatibilidade — sem bibliotecas de gráficos.
+- **Fotos em WebP** (máx. 1600 px, versão de 640 px para os cards) em `public/fotos/`, com `next/image` sem otimizador (compatível com exportação estática) e carregamento sob demanda.
+- **SVG puro** para as ilustrações de categoria, o gráfico radar e o anel de compatibilidade — sem bibliotecas de gráficos.
 - **Vitest + Testing Library** para testes de lógica e de componentes.
 - **ESLint** (regras do Next.js) e **GitHub Actions** para CI.
 - **Vercel** para hospedagem (CDN global, deploy a cada push).
@@ -87,14 +90,16 @@ src/
 │   ├── curiosidades/    # fatos
 │   ├── favoritos/       # favoritos e vistos recentemente
 │   ├── sobre/           # fontes e metodologia
+│   ├── creditos/        # autor, licença e fonte de cada foto
 │   ├── sitemap.ts, robots.ts, manifest.ts
 ├── components/          # UI (cards, filtros, radar, comparador, quiz…)
-├── data/                # dataset tipado, metadados e curiosidades
+├── data/                # dataset tipado, metadados, curiosidades e fotos (photos.ts)
 ├── hooks/               # useStoredList (localStorage reativo)
 └── lib/                 # lógica pura e testada
     ├── filters.ts       # busca, filtros, ordenação e sync com URL
     ├── metrics.ts       # métricas calculadas e notas 0–100
     ├── compare.ts       # vencedores e placar do comparador
+    ├── photos.ts        # caminhos, texto alternativo e encaixe das fotos
     ├── quiz.ts          # algoritmo de recomendação
     └── quiz-url.ts      # link compartilhável do resultado
 ```
@@ -145,7 +150,8 @@ Não há backend nem banco de dados: o site é 100% estático.
 
 - Especificações reunidas de fichas técnicas dos fabricantes e da imprensa especializada, para a versão mais comum de cada modelo.
 - **Consumo, velocidade máxima e preço são aproximados** e servem só para comparação. Confira sempre na concessionária.
-- As ilustrações são desenhos genéricos por categoria, sem fotos oficiais. Marcas e modelos pertencem aos seus donos; este é um projeto independente de portfólio.
+- As fotos vêm de salas de imprensa e sites oficiais dos fabricantes (divulgação) e do Wikimedia Commons (CC BY, CC BY-SA ou CC0); os direitos são dos autores. Cada crédito está na página `/creditos` do site. Se você é dono de alguma imagem e quer que ela saia, abra uma issue.
+- Marcas e modelos pertencem aos seus donos; este é um projeto independente de portfólio, sem fins comerciais.
 
 ## 👤 Autor
 
