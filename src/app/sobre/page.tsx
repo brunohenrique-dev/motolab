@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { RANKING_SOURCE } from "@/data/meta";
 import { Container, PageHeader } from "@/components/ui";
 import { A2_LIMIT_CV, FUEL_PRICE_BRL } from "@/lib/metrics";
@@ -21,6 +22,15 @@ export default function SobrePage() {
             <p>
               {RANKING_SOURCE.label}. Total do ano: {formatNumber(RANKING_SOURCE.totalUnits)} motos. Emplacamento é o
               registro da moto 0 km — a métrica oficial de vendas do mercado.
+            </p>
+          </section>
+          <section>
+            <h2>Fotos</h2>
+            <p>
+              Cada modelo tem fotos reais do modelo certo — de preferência imagens oficiais de divulgação dos
+              fabricantes (salas de imprensa e sites oficiais) e, quando não há, fotos do Wikimedia Commons com licença
+              livre. Autor, licença e fonte de cada imagem estão em{" "}
+              <Link href="/creditos" className="font-semibold text-accent underline">Créditos das fotos</Link>.
             </p>
           </section>
           <section>

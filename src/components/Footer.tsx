@@ -33,6 +33,7 @@ export function Footer() {
           <span className="font-semibold">Sobre</span>
           <Link className="text-muted hover:text-accent" href="/curiosidades">Curiosidades</Link>
           <Link className="text-muted hover:text-accent" href="/sobre">Fontes e metodologia</Link>
+          <Link className="text-muted hover:text-accent" href="/creditos">Créditos das fotos</Link>
           <Link className="text-muted hover:text-accent" href="/favoritos">Meus favoritos</Link>
         </nav>
       </div>
